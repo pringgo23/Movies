@@ -1,75 +1,46 @@
-# Nuxt Minimal Starter
+# Movies
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Project web berbasis Nuxt untuk aplikasi katalog film. Saat ini project masih berupa fondasi awal: halaman utama menampilkan contoh "Hello World", sedangkan fitur katalog film belum diimplementasikan.
 
-## Setup
+## Teknologi
 
-Make sure to install dependencies:
+- **Nuxt 4** — framework aplikasi Vue dengan routing berbasis file, rendering server, dan dukungan static generation.
+- **Vue 3** — library untuk membangun antarmuka menggunakan Single-File Components.
+- **TypeScript** — dukungan tipe pada kode aplikasi dan konfigurasi.
+- **Tailwind CSS 3** — utility-first CSS; diaktifkan melalui modul `@nuxtjs/tailwindcss` dan stylesheet global `app/assets/css/main.css`.
+- **Pinia** dan **VueUse** — dependency untuk state management dan composables.
+- **Nuxt Image** — modul optimasi gambar.
+- **Zod** — library validasi skema.
+
+Pinia, VueUse, Nuxt Image, dan Zod sudah tercantum sebagai dependency; belum tentu semuanya digunakan oleh fitur aplikasi saat ini.
+
+## Persyaratan
+
+- Node.js
+- pnpm (direkomendasikan; dapat diaktifkan via `corepack enable` atau dipasang global)
+
+## Menjalankan project
+
+Dari direktori project, pasang dependency lalu jalankan server development:
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
 
-# yarn
-yarn dev
+pnpm dev       # Jalankan server development
+pnpm build     # Build untuk production
+pnpm preview   # Preview hasil build production secara lokal
+pnpm generate  # Generate versi statis
 
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
 pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
 pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+app/
+app.vue # Root Vue app
+pages/
+index.vue # Halaman utama
+assets/
+css/
+main.css # Entry stylesheet global Tailwind
+nuxt.config.ts # Konfigurasi Nuxt dan modul
