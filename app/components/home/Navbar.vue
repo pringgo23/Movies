@@ -38,7 +38,7 @@ const handleNavigate = (link: string) => {
 </script>
 
 <template>
-    <div class="px-4 py-3 flex items-center justify-center border-b border-white/5 bg-[#272D38] text-white gap-4">
+    <div class="px-4 py-2 flex items-center justify-center border-b border-white/5 bg-[#272D38] text-white gap-4">
         <div id="logo" class="text-lg font-bold">
             <NuxtImg src="/images/logo-image.svg" alt="Logo" class="w-28 cursor-pointer" @click="router.push('/')" />
         </div>
@@ -48,7 +48,8 @@ const handleNavigate = (link: string) => {
             <ul class="flex gap-4 items-center">
                 <li v-for="item in MenuItem" :key="item.name"
                     class="cursor-pointer select-none rounded-lg px-4 py-2 text-center transition-all duration-150 hover:bg-white/10 active:scale-95 active:bg-white/20 "
-                    :class="item.icon ? 'flex justify-center items-center gap-2' : ''" @click="handleNavigate(item.link)">
+                    :class="item.icon ? 'flex justify-center items-center gap-2' : ''"
+                    @click="handleNavigate(item.link)">
                     <div v-if="item.icon">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="size-5">
