@@ -7,3 +7,12 @@ export interface MovieSlide {
   genre: string;
   description: string;
 }
+
+export interface Movie {
+  id: number | string;
+  title: string;
+  year: number | string;
+  posterUrl: string;
+  rating: number;
+  genre: string;
+}
