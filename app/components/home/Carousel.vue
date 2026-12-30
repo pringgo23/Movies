@@ -1,12 +1,12 @@
 <script lang="ts" setup>
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from "vue";
-import type { MovieSlide } from "@/types/movies";
+import type { TmdbMovie } from "@/types/movies";
 
 
 
 const props = withDefaults(
     defineProps<{
-        slides: MovieSlide[];
+        slides: TmdbMovie[];
         interval?: number;
     }>(),
     {
@@ -25,7 +25,7 @@ const translatePx = ref(0);
 let timer: ReturnType<typeof setInterval> | null = null;
 let resetTimeout: ReturnType<typeof setTimeout> | null = null;
 
-const extendedSlides = computed<MovieSlide[]>(() => {
+const extendedSlides = computed<TmdbMovie[]>(() => {
     if (props.slides.length === 0) return [];
     return [...props.slides, ...props.slides, ...props.slides];
 });
@@ -151,7 +151,7 @@ onUnmounted(() => {
                             ">
                         <!-- Poster Kiri -->
                         <div class="w-52 shrink-0 overflow-hidden sm:w-52">
-                            <NuxtImg :src="slide.poster" :alt="slide.title"
+                            <NuxtImg :src="`https://image.tmdb.org/t/p/w500${slide.poster_path}`" :alt="slide.title"
                                 class="aspect-[2/3] h-full w-full object-cover" />
                         </div>
 
@@ -160,7 +160,7 @@ onUnmounted(() => {
                             <div class="flex min-w-0 flex-col justify-center text-left">
                                 <div class="mb-1.5 flex items-center gap-1.5 text-sm font-bold text-white sm:text-base">
                                     <span class="text-[#F5C518]">★</span>
-                                    <span>{{ slide.rating }}</span>
+                                    <span>{{ Math.round(slide.vote_average || 0) }}</span>
                                 </div>
 
                                 <h2
@@ -169,12 +169,13 @@ onUnmounted(() => {
                                 </h2>
 
                                 <p class="mt-1.5 text-sm text-zinc-400">
-                                    {{ slide.year }} <span class="mx-1 text-zinc-600">•</span> {{ slide.genre }}
+                                    {{ slide.release_date?.substring(0, 4) }} <span class="mx-1 text-zinc-600">•</span>
+                                    {{ slide.original_title }}
                                 </p>
 
                                 <p
                                     class="mt-3 line-clamp-5 text-xs leading-relaxed text-zinc-200 sm:mt-4 sm:line-clamp-6 sm:text-sm">
-                                    {{ slide.description }}
+                                    {{ slide.overview || "No overview available" }}
                                 </p>
                             </div>
                         </div>
